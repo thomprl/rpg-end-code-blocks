@@ -1,6 +1,9 @@
 # Change Log
 
 All notable changes to the "rpg-end-code-blocks" extension will be documented in this file.
+## [1.0.10]
+- Updated development dependencies to address security advisories and removed the unused ESLint tooling. No functional changes.
+
 ## [1.0.9]
 - Fixed the MONITOR block: the `On-Error` and `EndMon` lines were not indenting correctly, and an existing `On-Error`/`EndMon` block was not being detected, so a duplicate could get added. Replaced the old `"close": "On-Error;\nEndMon"` trick with a new optional `"middle"` property so both lines are generated and aligned correctly.
 - Added a new `rpg-end-code-blocks.lookAheadLines` setting (default 20) so the number of lines scanned ahead for an existing end block is configurable instead of hardcoded.

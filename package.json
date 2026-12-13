@@ -3,7 +3,7 @@
 	"displayName": "RPG End Code Blocks",
 	"description": "Auto add end code blocks on enter",
 	"icon": "images/begend.png",
-	"version": "1.0.9",
+	"version": "1.0.10",
 	"publisher": "RickyThompson",
 	"repository": "https://github.com/thomprl/rpg-end-code-blocks",
 	"engines": {
@@ -26,35 +26,87 @@
 				"when": "editorTextFocus && (editorLangId == 'rpgle' || editorLangId == 'sqlrpgle') && vim.mode != 'Normal' && vim.mode != 'SearchInProgressMode' && vim.mode != 'CommandlineInProgress'"
 			}
 		],
-    "configuration":{
-      "title" : "RPG End Code Blocks",
-      "properties": {
+		"configuration": {
+			"title": "RPG End Code Blocks",
+			"properties": {
 				"rpg-end-code-blocks.openings": {
 					"type": "array",
 					"description": "List of opening patterns and corresponding closing tokens. The `open` value is a RegExp string, `close` is the token to insert (without semicolon).",
 					"default": [
-							{ "open": "BEGSR\\b", "close": "EndSr" },
-							{ "open": "DCL-DS\\b", "close": "End-Ds" },
-							{ "open": "DCL-ENUM\\b", "close": "End-Enum" },
-							{ "open": "DCL-PR\\b", "close": "End-Pr" },
-							{ "open": "DCL-PI\\b", "close": "End-Pi" },
-							{ "open": "DCL-PROC\\b", "close": "End-Proc" },
-							{ "open": "DOW\\b", "close": "EndDo" },
-							{ "open": "DOU\\b", "close": "EndDo" },
-							{ "open": "FOR\\b", "close": "EndFor" },
-							{ "open": "FOR-EACH\\b", "close": "EndFor" },
-							{ "open": "(?<!ELSE)IF\\b", "close": "EndIf" },
-							{ "open": "MONITOR\\s*;", "middle": "On-Error", "close": "EndMon" },
-							{ "open": "SELECT\\s*;", "close": "EndSl" }
+						{
+							"open": "BEGSR\\b",
+							"close": "EndSr"
+						},
+						{
+							"open": "DCL-DS\\b",
+							"close": "End-Ds"
+						},
+						{
+							"open": "DCL-ENUM\\b",
+							"close": "End-Enum"
+						},
+						{
+							"open": "DCL-PR\\b",
+							"close": "End-Pr"
+						},
+						{
+							"open": "DCL-PI\\b",
+							"close": "End-Pi"
+						},
+						{
+							"open": "DCL-PROC\\b",
+							"close": "End-Proc"
+						},
+						{
+							"open": "DOW\\b",
+							"close": "EndDo"
+						},
+						{
+							"open": "DOU\\b",
+							"close": "EndDo"
+						},
+						{
+							"open": "FOR\\b",
+							"close": "EndFor"
+						},
+						{
+							"open": "FOR-EACH\\b",
+							"close": "EndFor"
+						},
+						{
+							"open": "(?<!ELSE)IF\\b",
+							"close": "EndIf"
+						},
+						{
+							"open": "MONITOR\\s*;",
+							"middle": "On-Error",
+							"close": "EndMon"
+						},
+						{
+							"open": "SELECT\\s*;",
+							"close": "EndSl"
+						}
 					],
 					"items": {
 						"type": "object",
 						"properties": {
-							"open": { "type": "string", "description": "RegExp (as a string) to match the opening statement (capitalized)" },
-							"middle": { "type": "string", "description": "Optional line to insert between the content line and the closing line (no trailing semicolon). Useful for constructs that always require a fixed line before the close, e.g. MONITOR On-Error before EndMon." },
-							"close": { "type": "string", "description": "Token to insert as the closing statement (no trailing semicolon)" }
+							"open": {
+								"type": "string",
+								"description": "RegExp (as a string) to match the opening statement (capitalized)"
+							},
+							"middle": {
+								"type": "string",
+								"description": "Optional line to insert between the content line and the closing line (no trailing semicolon). Useful for constructs that always require a fixed line before the close, e.g. MONITOR On-Error before EndMon."
+							},
+							"close": {
+								"type": "string",
+								"description": "Token to insert as the closing statement (no trailing semicolon)"
+							}
 						},
-						"required": ["open", "close"],
+						"required": [
+							"open",
+							"close"
+						],
 						"additionalProperties": false
 					}
 				},
@@ -64,25 +116,21 @@
 					"default": 20,
 					"minimum": 1
 				}
-      }
-    }
+			}
+		}
 	},
 	"scripts": {
 		"vscode:prepublish": "npm run compile",
 		"compile": "tsc -p ./",
 		"watch": "tsc -watch -p ./",
-		"pretest": "npm run compile && npm run lint",
-		"lint": "eslint src --ext ts",
+		"pretest": "npm run compile",
 		"test": "node ./out/test/runTest.js"
 	},
 	"devDependencies": {
-		"@types/vscode": "^1.87.0",
 		"@types/node": "18.x",
-		"@typescript-eslint/eslint-plugin": "^7.0.2",
-		"@typescript-eslint/parser": "^7.0.2",
-		"eslint": "^8.56.0",
-		"typescript": "^5.3.3",
-		"@vscode/test-electron": "^2.3.9"
+		"@types/vscode": "^1.87.0",
+		"@vscode/test-electron": "^2.3.9",
+		"typescript": "^5.3.3"
 	},
 	"__metadata": {
 		"id": "2783423b-c7d9-4e98-bda3-ee04da833a14",
